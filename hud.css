@@ -1,0 +1,172 @@
+/* ═══════════════════════════════════════════════
+   ARUACK FLOATING HUD — Injected into all pages
+═══════════════════════════════════════════════ */
+
+#aruack-hud {
+  position: fixed !important;
+  top: 18px !important;
+  right: 18px !important;
+  z-index: 2147483647 !important;
+  display: none;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  font-family: 'JetBrains Mono', 'Courier New', monospace !important;
+  pointer-events: all !important;
+  border-radius: 40px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(0, 212, 255, 0.35),
+    0 8px 32px rgba(0, 0, 0, 0.7),
+    0 0 40px rgba(0, 212, 255, 0.12);
+  backdrop-filter: blur(16px);
+  background: linear-gradient(135deg, rgba(7,11,20,0.97) 0%, rgba(13,20,38,0.97) 100%);
+  transition: box-shadow 0.4s ease, transform 0.3s ease;
+  animation: aruack-slide-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  user-select: none;
+}
+
+#aruack-hud.visible {
+  display: flex !important;
+}
+
+#aruack-hud:hover {
+  box-shadow:
+    0 0 0 1px rgba(0, 212, 255, 0.7),
+    0 12px 48px rgba(0, 0, 0, 0.8),
+    0 0 60px rgba(0, 212, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+@keyframes aruack-slide-in {
+  from { opacity: 0; transform: translateX(30px) scale(0.9); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* Logo pill */
+#aruack-hud-logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px 8px 11px;
+  border-right: 1px solid rgba(0,212,255,0.15);
+  cursor: default;
+}
+
+#aruack-hud-logo img {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 5px;
+  object-fit: contain;
+  display: block !important;
+}
+
+#aruack-hud-logo-text {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 2.5px !important;
+  color: #00d4ff !important;
+  text-shadow: 0 0 10px rgba(0,212,255,0.5);
+  line-height: 1 !important;
+}
+
+/* REC dot + timer */
+#aruack-hud-timer-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-right: 1px solid rgba(0,212,255,0.15);
+}
+
+#aruack-hud-rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff3d5a;
+  box-shadow: 0 0 8px rgba(255,61,90,0.8);
+  flex-shrink: 0;
+  animation: aruack-rec-pulse 1s ease-in-out infinite;
+}
+
+@keyframes aruack-rec-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 8px rgba(255,61,90,0.8); }
+  50%       { opacity: 0.4; transform: scale(0.7); box-shadow: 0 0 3px rgba(255,61,90,0.3); }
+}
+
+#aruack-hud-timer {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #e8f0ff !important;
+  letter-spacing: 2px !important;
+  line-height: 1 !important;
+  min-width: 70px;
+  text-align: center;
+  text-shadow: 0 0 12px rgba(0,212,255,0.35);
+}
+
+/* Pause indicator */
+#aruack-hud-status {
+  font-size: 8px !important;
+  font-weight: 600 !important;
+  color: #6b7fa3 !important;
+  letter-spacing: 2px !important;
+  line-height: 1 !important;
+  text-transform: uppercase;
+  padding: 0 4px;
+}
+
+/* Stop button */
+#aruack-hud-stop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #ff3d5a !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.5px !important;
+  transition: all 0.2s;
+  border-left: 1px solid rgba(255,61,90,0.15);
+  white-space: nowrap;
+}
+
+#aruack-hud-stop:hover {
+  background: rgba(255,61,90,0.12) !important;
+  color: #ff6b82 !important;
+}
+
+#aruack-hud-stop svg {
+  flex-shrink: 0;
+}
+
+/* Expand button */
+#aruack-hud-expand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 11px 8px 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #3d4f70;
+  transition: color 0.2s;
+}
+
+#aruack-hud-expand:hover {
+  color: #00d4ff;
+}
+
+/* Paused state */
+#aruack-hud.paused #aruack-hud-rec-dot {
+  background: #ffb830;
+  box-shadow: 0 0 8px rgba(255,184,48,0.8);
+  animation: none;
+}
+#aruack-hud.paused #aruack-hud-timer {
+  opacity: 0.6;
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aruack Screen Recorder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css"/>
+</head>
+<body>
+
+  <div class="app" id="app">
+
+    <!-- ── HEADER ──────────────────────────── -->
+    <header class="header">
+      <div class="logo-area">
+        <div class="logo-frame">
+          <img src="https://i.ibb.co/4nTMRsbn/aruack.png" alt="Aruack" class="logo-img"
+               onerror="this.style.display='none';document.getElementById('logo-fb').style.display='flex'"/>
+          <div id="logo-fb" class="logo-fb" style="display:none">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="12" fill="#0a1020" stroke="#00d4ff" stroke-width="1.5"/>
+              <circle cx="14" cy="14" r="5" fill="none" stroke="#00d4ff" stroke-width="1.2"/>
+              <circle cx="14" cy="14" r="2" fill="#00ffc8"/>
+            </svg>
+          </div>
+        </div>
+        <div class="brand">
+          <span class="brand-name">ARUACK</span>
+          <span class="brand-tagline">SCREEN RECORDER</span>
+        </div>
+      </div>
+      <div class="header-status" id="headerStatus">
+        <span class="status-dot idle" id="statusDot"></span>
+        <span class="status-txt" id="statusTxt">IDLE</span>
+      </div>
+    </header>
+
+    <!-- ── TIMER RING ──────────────────────── -->
+    <div class="timer-section">
+      <div class="timer-ring-wrap" id="timerRingWrap">
+        <svg class="ring-svg" viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00d4ff"/>
+              <stop offset="100%" stop-color="#00ff9d"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <circle cx="65" cy="65" r="56" class="ring-track"/>
+          <circle cx="65" cy="65" r="56" class="ring-fill" id="ringFill" filter="url(#glow)"/>
+        </svg>
+        <div class="timer-center">
+          <div class="rec-tag" id="recTag">
+            <span class="rec-blink"></span>REC
+          </div>
+          <div class="timer-digits" id="timerDigits">00:00:00</div>
+          <div class="timer-state" id="timerState">READY</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS ────────────────────────── -->
+    <div class="settings" id="settings">
+
+      <div class="setting-row">
+        <span class="setting-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+          </svg>
+          QUALITY
+        </span>
+        <div class="pill-group" id="qualityGroup">
+          <button class="pill" data-v="720p">720p</button>
+          <button class="pill on" data-v="1080p">1080p</button>
+          <button class="pill" data-v="1440p">1440p</button>
+          <button class="pill" data-v="4K">4K</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          SCREEN
+        </span>
+        <div class="pill-group" id="sizeGroup">
+          <button class="pill" data-v="16:9">16:9</button>
+          <button class="pill on" data-v="full">FULL</button>
+          <button class="pill" data-v="4:3">4:3</button>
+          <button class="pill" data-v="custom">AUTO</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          FPS
+        </span>
+        <div class="pill-group" id="fpsGroup">
+          <button class="pill" data-v="24">24fps</button>
+          <button class="pill on" data-v="30">30fps</button>
+          <button class="pill" data-v="60">60fps</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── ACTIONS ─────────────────────────── -->
+    <div class="actions">
+      <button class="btn-start" id="btnStart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="4" fill="currentColor"/>
+        </svg>
+        START RECORDING
+        <span class="btn-shimmer"></span>
+      </button>
+
+      <div class="recording-btns hidden" id="recordingBtns">
+        <button class="btn-stop" id="btnStop">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+          </svg>
+          STOP
+        </button>
+        <button class="btn-pause" id="btnPause">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" id="pauseIcon">
+            <rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>
+          </svg>
+          <span id="pauseTxt">PAUSE</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── AUTO-MINIMIZE NOTICE ─────────────── -->
+    <div class="minimize-hint" id="minimizeHint" style="display:none">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      Panel auto-minimized — floating HUD is active
+    </div>
+
+    <!-- ── FOOTER ──────────────────────────── -->
+    <footer class="footer">
+      <span class="made-by">Made By <strong>ARUACK</strong></span>
+      <span class="version">v2.0</span>
+    </footer>
+
+  </div>
+
+  <!-- Notification toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
